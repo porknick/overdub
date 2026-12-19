@@ -61,6 +61,25 @@ All run Fire OS 6 8349 with firebreak's root adb:
 
 Releases before v0.4.0 ran on Fire OS 5 with Magisk.
 
+## EchoSnap experimental fourth-generation research
+
+This fork tracks the community [Gamer Firebreak](https://github.com/Gamer92000/gamer-firebreak) unlock project as an optional, pinned dependency. It is separate from Overdub's official Firebreak installer and is **not** a replacement for it.
+
+- Full-size Echo 4, L4S3RE (`laser`): community rooting has been reported on multiple units with Fire OS 6 build 8349. The [device guide](https://github.com/Gamer92000/gamer-firebreak/blob/6220f0b3941edd67133577266308d18a49967174/docs/laser.md) describes the experimental route and recovery limitations.
+- Echo Dot 4, B7W64E (`brownie`): experimental community rooting; not interchangeable with Laser.
+- Echo Studio and the 2019 Dot 3 refresh: no validated unlock route here.
+- EchoSnap Snapcast playback, Overdub/Alexa coexistence, and safe deployment on these fourth-generation models **are not implemented or validated**. Do not run the stock Overdub installer on them based solely on a successful root. Echo Dot Assist is a separate project and its overlay is not an Overdub overlay.
+
+The helper can identify known retail model numbers and prepare a reviewable, pinned source checkout. It never runs an unlock, flash, or firmware installation.
+
+```sh
+python3 tools/gamer_firebreak.py --model L4S3RE
+python3 tools/gamer_firebreak.py --model L4S3RE --prepare ../gamer-firebreak
+python3 tools/gamer_firebreak.py --verify ../gamer-firebreak
+```
+
+The dependency pin is `6220f0b3941edd67133577266308d18a49967174`. Preparing a checkout requires Git and network access. Review the upstream guide and safety constraints before any device operation. Keep the upstream project's device-specific artifacts separate from Overdub's. Fourth-generation installation is blocked pending an explicit, tested deployment adapter and audio validation on physical hardware.
+
 ## Home Assistant
 
 - The Echo announces itself over mDNS, under **Settings -> Devices &
